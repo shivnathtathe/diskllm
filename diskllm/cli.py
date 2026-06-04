@@ -22,6 +22,7 @@ from .config import (
 )
 from .download import download_file
 from .hf import normalize_direct_url, parse_repo_spec, resolve_hf_repo
+from .ollama import OllamaError, pull_from_ollama
 from .registry import MODEL_REGISTRY, get_entry, normalize_model_name, registry_names
 from .runtime import (
     DEFAULT_CONTEXT,
@@ -46,8 +47,14 @@ def main(argv=None):
     parser.add_argument("--version", action="store_true", help="show version and exit")
     subparsers = parser.add_subparsers(dest="command")
 
-    pull = subparsers.add_parser("pull", help="download a GGUF model from HuggingFace")
+    pull = subparsers.add_parser("pull", help="download a GGUF model from Ollama or HuggingFace")
     pull.add_argument("model", help="model name, e.g. qwen2.5:7b, or a direct GGUF URL")
+    pull.add_argument(
+        "--source",
+        choices=("auto", "ollama", "huggingface", "hf"),
+        default="auto",
+        help="download source; auto tries Ollama first, then HuggingFace",
+    )
     pull.set_defaults(func=_pull_command)
 
     run = subparsers.add_parser("run", help="start an OpenAI-compatible llama-server with SSD KV")
@@ -111,6 +118,21 @@ def _add_server_flags(parser: argparse.ArgumentParser) -> None:
 def _pull_command(args) -> int:
     cfg = load_config()
     ensure_dirs(cfg)
+    source = "huggingface" if args.source == "hf" else args.source
+    if source == "ollama" and not _can_try_ollama(args.model, explicit=True):
+        raise SystemExit(f"not an Ollama model reference: {args.model}")
+    if source in {"auto", "ollama"} and _can_try_ollama(args.model, explicit=source == "ollama"):
+        try:
+            name, path, description = pull_from_ollama(cfg, args.model)
+            _record_model(cfg, name, path, f"ollama://{args.model}", description)
+            print(f"saved {name} to {path}")
+            return 0
+        except OllamaError as exc:
+            if source == "ollama":
+                raise SystemExit(str(exc)) from exc
+            print(f"ollama unavailable for {args.model}: {exc}")
+            print("falling back to HuggingFace")
+
     name, url, filename, description = _resolve_pull_target(args.model)
     target_dir = model_dir(cfg, name)
     target = target_dir / filename
@@ -124,6 +146,15 @@ def _pull_command(args) -> int:
     _record_model(cfg, name, downloaded, url, description)
     print(f"saved {name} to {downloaded}")
     return 0
+
+
+def _can_try_ollama(model: str, *, explicit: bool) -> bool:
+    parsed = urllib.parse.urlparse(model)
+    if parsed.scheme in {"http", "https"}:
+        return False
+    if explicit:
+        return True
+    return "/" not in model
 
 
 def _run_command(args) -> int:

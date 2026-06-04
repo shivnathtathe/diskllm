@@ -13,7 +13,7 @@ from .config import human_size
 
 
 CHUNK_SIZE = 8 * 1024 * 1024
-USER_AGENT = "diskllm/0.1 (+https://github.com/shivnathtathe/diskllm)"
+USER_AGENT = "diskllm/0.1.1 (+https://github.com/shivnathtathe/diskllm)"
 
 
 def download_file(url: str, dest: Path, label: Optional[str] = None) -> Path:

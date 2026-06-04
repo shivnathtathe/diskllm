@@ -6,7 +6,7 @@ DiskLLM uses your SSD instead.
 
 ![DiskLLM architecture](docs/architecture.png)
 
-DiskLLM is an Ollama-style Python CLI and patched llama.cpp backend that keeps the KV cache on SSD through `mmap` instead of allocating the full cache in private RAM. It launches an OpenAI-compatible `llama-server`, downloads GGUF models from HuggingFace, and persists context sessions across restarts.
+DiskLLM is an Ollama-style Python CLI and patched llama.cpp backend that keeps the KV cache on SSD through `mmap` instead of allocating the full cache in private RAM. It launches an OpenAI-compatible `llama-server`, downloads GGUF models from Ollama or HuggingFace, and persists context sessions across restarts.
 
 ## Results
 
@@ -31,7 +31,7 @@ DiskLLM is an Ollama-style Python CLI and patched llama.cpp backend that keeps t
 ## Quick Start
 
 ```powershell
-pip install -e .
+pip install diskllm
 diskllm pull qwen2.5:7b
 diskllm run qwen2.5:7b --session demo --headless
 diskllm chat qwen2.5:7b --session demo --no-start
@@ -83,7 +83,14 @@ qwen2.5:14b  bartowski/Qwen2.5-14B-Instruct-GGUF Q4_K_M
 lfm2.5:8b    LiquidAI/LFM2.5-8B-A1B-GGUF Q4_K_M
 ```
 
-DiskLLM can also pull any HuggingFace GGUF repo and select a quant automatically:
+DiskLLM can pull models from Ollama or HuggingFace. By default, `diskllm pull` tries Ollama first when the `ollama` CLI is installed, then falls back to HuggingFace. Force a source with:
+
+```powershell
+diskllm pull qwen2.5:7b --source ollama
+diskllm pull qwen2.5:7b --source huggingface
+```
+
+For HuggingFace GGUF repos, pass the repo name directly. DiskLLM lists repo files and picks `Q4_K_M` by default:
 
 ```powershell
 diskllm pull bartowski/Qwen2.5-7B-Instruct-GGUF

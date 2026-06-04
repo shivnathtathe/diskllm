@@ -23,7 +23,7 @@ DEFAULT_CONTEXT = 65536
 DEFAULT_KV_WINDOW = 2048
 DEFAULT_WINDOWS_LLAMA_SERVER_URL = (
     "https://github.com/shivnathtathe/diskllm/releases/download/"
-    "v0.1.0/llama-server-windows-x64.exe"
+    "v0.1.1/llama-server-windows-x64.exe"
 )
 
 

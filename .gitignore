@@ -26,6 +26,7 @@ kv_cache/
 *.stderr.log
 *.samples.csv
 llama_ssd_kv_run.log
+llama-server-windows-x64.exe
 
 measure_*.py
 measure_*.ps1
