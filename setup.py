@@ -12,7 +12,7 @@ setup(
     package_data={
         "diskllm": ["bin/windows/*"],
     },
-    python_requires=">=3.8",
+    python_requires=">=3.10",
     install_requires=[],
     entry_points={
         "console_scripts": [

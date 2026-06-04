@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import platform
 import shutil
+import stat
 import subprocess
 import time
 import urllib.error
@@ -20,12 +21,18 @@ DEFAULT_HOST = "0.0.0.0"
 DEFAULT_PORT = 8080
 DEFAULT_CONTEXT = 65536
 DEFAULT_KV_WINDOW = 2048
+DEFAULT_WINDOWS_LLAMA_SERVER_URL = (
+    "https://github.com/shivnathtathe/diskllm/releases/download/"
+    "v0.1.0/llama-server-windows-x64.exe"
+)
 
 
 def resolve_llama_server(cfg: Dict[str, Any]) -> Path:
-    exe_name = "llama-server.exe" if platform.system() == "Windows" else "llama-server"
+    system = platform.system()
+    exe_name = "llama-server.exe" if system == "Windows" else "llama-server"
     target = bin_dir(cfg) / exe_name
     if target.exists():
+        _ensure_executable(target)
         return target
 
     candidates = []
@@ -51,17 +58,33 @@ def resolve_llama_server(cfg: Dict[str, Any]) -> Path:
         if candidate.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(candidate, target)
+            _ensure_executable(target)
             return target
 
-    url = os.environ.get("DISKLLM_LLAMA_SERVER_URL") or cfg.get("llama_server_url")
+    url = os.environ.get("DISKLLM_LLAMA_SERVER_URL") or cfg.get("llama_server_url") or _default_llama_server_url(system)
     if url:
         print(f"llama-server not found; downloading {url}")
-        return download_file(url, target, "llama-server")
+        downloaded = download_file(url, target, "llama-server")
+        _ensure_executable(downloaded)
+        return downloaded
 
     searched = "\n".join(f"  {p}" for p in candidates)
     raise SystemExit(
         "patched llama-server binary not found. Set DISKLLM_LLAMA_SERVER or place it at:\n" + searched
     )
+
+
+def _default_llama_server_url(system: str) -> Optional[str]:
+    if system == "Windows":
+        return DEFAULT_WINDOWS_LLAMA_SERVER_URL
+    return None
+
+
+def _ensure_executable(path: Path) -> None:
+    if platform.system() == "Windows":
+        return
+    mode = path.stat().st_mode
+    path.chmod(mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
 
 
 def server_args(

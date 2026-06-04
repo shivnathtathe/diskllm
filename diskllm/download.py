@@ -13,7 +13,7 @@ from .config import human_size
 
 
 CHUNK_SIZE = 8 * 1024 * 1024
-USER_AGENT = "diskllm/0.2 (+https://github.com/)"
+USER_AGENT = "diskllm/0.1 (+https://github.com/shivnathtathe/diskllm)"
 
 
 def download_file(url: str, dest: Path, label: Optional[str] = None) -> Path:
@@ -91,7 +91,10 @@ def _print_progress(bytes_done: int, total: Optional[int], started: float, finis
     rate = bytes_done / elapsed
     if total:
         pct = min(100.0, (bytes_done / total) * 100.0)
-        line = f"\r{pct:6.2f}%  {human_size(bytes_done)} / {human_size(total)}  {human_size(int(rate))}/s"
+        bar_width = 28
+        filled = min(bar_width, int((bytes_done / total) * bar_width))
+        bar = "#" * filled + "-" * (bar_width - filled)
+        line = f"\r[{bar}] {pct:6.2f}%  {human_size(bytes_done)} / {human_size(total)}  {human_size(int(rate))}/s"
     else:
         line = f"\r{human_size(bytes_done)}  {human_size(int(rate))}/s"
     sys.stdout.write(line)
