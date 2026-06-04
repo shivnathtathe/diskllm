@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diskllm"
+version = "0.1.0"
+description = "Ollama-style GGUF runner with SSD-backed llama.cpp KV cache"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+  { name = "DiskLLM contributors" }
+]
+keywords = ["llm", "gguf", "llama.cpp", "ssd", "kv-cache", "openai-compatible"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+examples = ["openai>=1.0.0"]
+
+[project.scripts]
+diskllm = "diskllm.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/shivnathtathe/diskllm"
+Repository = "https://github.com/shivnathtathe/diskllm"
+Issues = "https://github.com/shivnathtathe/diskllm/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["diskllm*"]
+
+[tool.setuptools.package-data]
+diskllm = ["bin/windows/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

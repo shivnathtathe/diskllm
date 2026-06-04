@@ -1,0 +1,4 @@
+# DiskLLM core uses the Python standard library only.
+# These dependencies are for examples and tests.
+openai>=1.0.0
+pytest>=8.0.0
