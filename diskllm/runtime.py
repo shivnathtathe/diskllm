@@ -23,13 +23,18 @@ DEFAULT_CONTEXT = 65536
 DEFAULT_KV_WINDOW = 2048
 DEFAULT_WINDOWS_LLAMA_SERVER_URL = (
     "https://github.com/shivnathtathe/diskllm/releases/download/"
-    "v0.1.1/llama-server-windows-x64.exe"
+    "v0.1.2/llama-server-windows-x64.exe"
+)
+DEFAULT_LINUX_LLAMA_SERVER_URL = (
+    "https://github.com/shivnathtathe/diskllm/releases/download/"
+    "v0.1.2/llama-server-linux-x64"
 )
 
 
 def resolve_llama_server(cfg: Dict[str, Any]) -> Path:
     system = platform.system()
-    exe_name = "llama-server.exe" if system == "Windows" else "llama-server"
+    exe_name = _runtime_binary_name(system)
+    release_name = _release_binary_name(system)
     target = bin_dir(cfg) / exe_name
     if target.exists():
         _ensure_executable(target)
@@ -47,7 +52,10 @@ def resolve_llama_server(cfg: Dict[str, Any]) -> Path:
     project_root = package_root.parent
     candidates.extend(
         [
-            package_root / "bin" / "windows" / exe_name,
+            package_root / "bin" / _package_binary_dir(system) / release_name,
+            project_root / release_name,
+            project_root / "llama.cpp" / "build-linux-static" / "bin" / exe_name,
+            project_root / "llama.cpp" / "build-linux" / "bin" / exe_name,
             project_root / "llama.cpp" / "build" / "bin" / exe_name,
             bin_dir(cfg) / exe_name,
         ]
@@ -77,7 +85,29 @@ def resolve_llama_server(cfg: Dict[str, Any]) -> Path:
 def _default_llama_server_url(system: str) -> Optional[str]:
     if system == "Windows":
         return DEFAULT_WINDOWS_LLAMA_SERVER_URL
+    if system == "Linux":
+        return DEFAULT_LINUX_LLAMA_SERVER_URL
     return None
+
+
+def _runtime_binary_name(system: str) -> str:
+    return "llama-server.exe" if system == "Windows" else "llama-server"
+
+
+def _release_binary_name(system: str) -> str:
+    if system == "Windows":
+        return "llama-server-windows-x64.exe"
+    if system == "Linux":
+        return "llama-server-linux-x64"
+    return _runtime_binary_name(system)
+
+
+def _package_binary_dir(system: str) -> str:
+    if system == "Windows":
+        return "windows"
+    if system == "Linux":
+        return "linux"
+    return system.lower()
 
 
 def _ensure_executable(path: Path) -> None:

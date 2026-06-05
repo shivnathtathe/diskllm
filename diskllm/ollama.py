@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import platform
 import shutil
 import subprocess
 from pathlib import Path
@@ -18,9 +19,12 @@ class OllamaError(RuntimeError):
 
 
 def ollama_installed() -> bool:
+    command = ollama_command()
+    if not command:
+        return False
     try:
         result = subprocess.run(
-            ["ollama", "--version"],
+            [command, "--version"],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             timeout=15,
@@ -30,13 +34,29 @@ def ollama_installed() -> bool:
     return result.returncode == 0
 
 
+def ollama_command() -> Optional[str]:
+    configured = os.environ.get("DISKLLM_OLLAMA")
+    if configured:
+        return configured
+    for command in ("ollama", "ollama.exe"):
+        found = shutil.which(command)
+        if found:
+            return found
+    if _is_wsl():
+        for candidate in Path("/mnt/c/Users").glob("*/AppData/Local/Programs/Ollama/ollama.exe"):
+            if candidate.exists():
+                return str(candidate)
+    return None
+
+
 def pull_from_ollama(cfg: Dict[str, Any], model: str) -> tuple[str, Path, str]:
-    if not ollama_installed():
+    command = ollama_command()
+    if not command or not ollama_installed():
         raise OllamaError("ollama is not installed or not on PATH")
 
     print(f"pulling {model} with Ollama")
     try:
-        subprocess.run(["ollama", "pull", model], check=True)
+        subprocess.run([command, "pull", model], check=True)
     except (FileNotFoundError, OSError) as exc:
         raise OllamaError(f"failed to run ollama: {exc}") from exc
     except subprocess.CalledProcessError as exc:
@@ -61,7 +81,18 @@ def pull_from_ollama(cfg: Dict[str, Any], model: str) -> tuple[str, Path, str]:
 
 
 def ollama_models_dir() -> Path:
-    return Path(os.environ.get("OLLAMA_MODELS", Path.home() / ".ollama" / "models")).expanduser()
+    configured = os.environ.get("OLLAMA_MODELS")
+    if configured:
+        return Path(configured).expanduser()
+    if _is_wsl():
+        for candidate in Path("/mnt/c/Users").glob("*/.ollama/models"):
+            if candidate.exists():
+                return candidate
+    return Path.home() / ".ollama" / "models"
+
+
+def _is_wsl() -> bool:
+    return platform.system() == "Linux" and "microsoft" in platform.release().lower()
 
 
 def ollama_manifest_path(model: str, root: Optional[Path] = None) -> Path:

@@ -3,7 +3,7 @@ from setuptools import find_packages, setup
 
 setup(
     name="diskllm",
-    version="0.1.1",
+    version="0.1.2",
     description="Ollama-style GGUF runner with SSD-backed llama.cpp KV cache",
     long_description=open("README.md", "r", encoding="utf-8").read(),
     long_description_content_type="text/markdown",

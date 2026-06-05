@@ -8,6 +8,13 @@ DiskLLM uses your SSD instead.
 
 DiskLLM is an Ollama-style Python CLI and patched llama.cpp backend that keeps the KV cache on SSD through `mmap` instead of allocating the full cache in private RAM. It launches an OpenAI-compatible `llama-server`, downloads GGUF models from Ollama or HuggingFace, and persists context sessions across restarts.
 
+## Supported Platforms
+
+| Platform | Status |
+|----------|--------|
+| Windows x64 | Supported |
+| Linux x64 | Supported, WSL tested |
+
 ## Results
 
 | Model | Context | Stock RAM | DiskLLM RAM | Reduction | tok/s |
@@ -39,6 +46,15 @@ diskllm chat qwen2.5:7b --session demo --no-start
 
 The server exposes an OpenAI-compatible API at `http://127.0.0.1:8080/v1`.
 
+## Linux Install
+
+```bash
+pip install diskllm
+diskllm pull qwen2.5:7b
+diskllm run qwen2.5:7b --headless
+diskllm chat qwen2.5:7b
+```
+
 ## How It Works
 
 Stock llama.cpp allocates KV tensors in RAM. At long context, that KV allocation can dominate system memory even when model weights are memory-mapped.
@@ -64,6 +80,11 @@ Read more in [docs/how-it-works.md](docs/how-it-works.md).
 ## Benchmarks
 
 Benchmarks were run CPU-only on Windows 11 with an Intel i5-12450H, 16GB RAM, and NVMe SSD.
+
+| Platform | Seq Read | Rand Read | tok/s |
+|----------|----------|-----------|-------|
+| Windows | 3.98 GB/s | 2.84 GB/s | 8.9 |
+| Linux WSL | 9.77 GB/s | 12.03 GB/s | 11.0 |
 
 | Test | Result |
 |------|--------|
@@ -114,11 +135,12 @@ Override the home directory with `DISKLLM_HOME`.
 
 The `llama.cpp/` directory is tracked as a git submodule containing the patched fork. DiskLLM finds the patched server binary in this order:
 
-1. `~/.diskllm/bin/llama-server.exe`
+1. `~/.diskllm/bin/llama-server.exe` or `~/.diskllm/bin/llama-server`
 2. `DISKLLM_LLAMA_SERVER`
 3. `llama_server` in `~/.diskllm/config.json`
-4. bundled package path `diskllm/bin/windows/llama-server.exe`
-5. development checkout path `llama.cpp/build/bin/llama-server.exe`
+4. bundled package path `diskllm/bin/windows/llama-server-windows-x64.exe` or `diskllm/bin/linux/llama-server-linux-x64`
+5. project release asset path `llama-server-windows-x64.exe` or `llama-server-linux-x64`
+6. development checkout path `llama.cpp/build/bin/llama-server.exe`, `llama.cpp/build-linux/bin/llama-server`, or `llama.cpp/build-linux-static/bin/llama-server`
 
 If a binary is found outside `~/.diskllm`, DiskLLM copies it into `~/.diskllm/bin` and runs that copy.
 

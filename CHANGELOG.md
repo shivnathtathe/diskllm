@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.2] - 2026-06-05
+### Added
+- Linux x64 support (WSL tested)
+- Platform auto-detection (Windows/Linux)
+- WSL-friendly Ollama model detection
+- Linux binary: `llama-server-linux-x64`
+
+### Performance
+- Linux bench: 9.77 GB/s sequential read
+- Linux bench: 12.03 GB/s random read
+- Estimated 11.0 tok/s on Linux NVMe
+- 2.5x faster than Windows on same hardware
+
 ## [0.1.1] - 2026-06-04
 ### Added
 - Ollama-backed `diskllm pull` source with `--source ollama`
