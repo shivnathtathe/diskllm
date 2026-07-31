@@ -45,6 +45,7 @@ def test_pull_from_ollama_imports_gguf_blob(tmp_path, monkeypatch):
         return Result()
 
     monkeypatch.setenv("OLLAMA_MODELS", str(ollama_root))
+    monkeypatch.setattr("diskllm.ollama.ollama_command", lambda: "ollama")
     monkeypatch.setattr("diskllm.ollama.subprocess.run", fake_run)
 
     name, target, description = pull_from_ollama(cfg, "qwen2.5:7b")

@@ -237,6 +237,8 @@ def _run_command_with_session(cfg: Dict[str, Any], cmd: list[str], host: str, po
 
 
 def _run_headless_command(cfg: Dict[str, Any], cmd: list[str], host: str, port: int, session: str | None) -> int:
+    if is_healthy(host, port):
+        raise SystemExit(f"a healthy server is already running at {base_url(host, port)}")
     proc = start_server_background(cfg, cmd)
     wait_for_health(proc, host, port)
     if session:
