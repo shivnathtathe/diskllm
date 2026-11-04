@@ -1,0 +1,17 @@
+[
+  {
+    "id": "factual",
+    "prompt": "In one sentence, explain why the sky appears blue during the day.",
+    "must_contain_any": ["scatter", "scattering", "wavelength"]
+  },
+  {
+    "id": "code",
+    "prompt": "Write a Python function named add that returns the sum of two numbers. Return only code.",
+    "must_contain_any": ["def add", "return"]
+  },
+  {
+    "id": "repetition",
+    "prompt": "Give three different practical uses for an NVMe SSD in a numbered list.",
+    "must_contain_any": ["1", "2", "3"]
+  }
+]

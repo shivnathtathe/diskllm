@@ -1,0 +1,237 @@
+{
+  "lfm2.5_8b_a1b_diskllm": {
+    "command": [
+      "llama-server-windows-x64.exe",
+      "-m",
+      "<USER_HOME>\\.diskllm\\models\\lfm2.5-8b\\LFM2.5-8B-A1B-Q4_K_M.gguf",
+      "-ngl",
+      "0",
+      "-c",
+      "65536",
+      "--parallel",
+      "1",
+      "-t",
+      "6",
+      "-tb",
+      "6",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8097",
+      "--kv-backend",
+      "ssd",
+      "--kv-path",
+      "benchmarks\\runtime\\lfm_profile\\kv",
+      "--kv-window",
+      "2048",
+      "--no-repack"
+    ],
+    "context": 65536,
+    "generation_tok_s": 5.727966627824978,
+    "generation_tokens": 220,
+    "kv": {
+      "files": 1,
+      "logical_mb": 24.0
+    },
+    "log": "benchmarks\\runtime\\lfm_profile\\server.log",
+    "memory": {
+      "private_mb": 172.44140625,
+      "working_set_mb": 4503.7265625
+    },
+    "mode": "diskllm",
+    "model": "<USER_HOME>\\.diskllm\\models\\lfm2.5-8b\\LFM2.5-8B-A1B-Q4_K_M.gguf",
+    "model_sha256": "4923EC14F06B968B74D663E5949867D2D9C3BF13A20B8BE1A9F9AF39989B2BB0",
+    "prompt_tok_s": 3.1251995711682676,
+    "prompt_tokens": 23,
+    "response_preview": " performance considerations for optimization. optimization techniques for conditional-compute models, techniques for handling conditional-compute models on CPUs, such as loop unrolling, unconditional computation, unconditional computation w",
+    "seed": 1234,
+    "server": "llama-server-windows-x64.exe",
+    "server_sha256": "F87016B472BC0FEBE78BF2E36155F5640DB9C3B1F94AA2B7D7C54BFCDA10EEDA",
+    "startup_seconds": 7.984,
+    "status": "measured",
+    "target": {
+      "meets_40_tok_s": false,
+      "ms_per_token": 174.582,
+      "speedup_needed": 6.983,
+      "target_ms_per_token": 25.0
+    },
+    "threads": 6,
+    "tokens_requested": 220,
+    "warnings": [
+      "0.03.878.584 W llama_context: n_ctx_seq (65536) < n_ctx_train (128000) -- the full capacity of the model will not be utilized",
+      "0.03.917.296 W llama_kv_cache: SSD KV prototype uses a CPU-addressable mmap file; CPU attention still dereferences KV pages as memory"
+    ]
+  },
+  "lfm2.5_8b_a1b_diskllm_auto_parallel": {
+    "command": [
+      "llama-server-windows-x64.exe",
+      "-m",
+      "<USER_HOME>\\.diskllm\\models\\lfm2.5-8b\\LFM2.5-8B-A1B-Q4_K_M.gguf",
+      "-ngl",
+      "0",
+      "-c",
+      "65536",
+      "-t",
+      "6",
+      "-tb",
+      "6",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8097",
+      "--kv-backend",
+      "ssd",
+      "--kv-path",
+      "benchmarks\\runtime\\lfm_profile\\kv",
+      "--kv-window",
+      "2048",
+      "--no-repack"
+    ],
+    "context": 65536,
+    "generation_tok_s": 4.244273529692976,
+    "generation_tokens": 220,
+    "kv": {
+      "files": 1,
+      "logical_mb": 24.0
+    },
+    "log": "benchmarks\\runtime\\lfm_profile\\server.log",
+    "memory": {
+      "private_mb": 175.66796875,
+      "working_set_mb": 4422.4921875
+    },
+    "mode": "diskllm",
+    "model": "<USER_HOME>\\.diskllm\\models\\lfm2.5-8b\\LFM2.5-8B-A1B-Q4_K_M.gguf",
+    "model_sha256": "4923EC14F06B968B74D663E5949867D2D9C3BF13A20B8BE1A9F9AF39989B2BB0",
+    "parallel": 0,
+    "prompt_tok_s": 5.976624641467485,
+    "prompt_tokens": 23,
+    "response_preview": " performance considerations for optimization. optimization techniques for conditional-compute models, techniques for handling conditional-compute models on CPUs, such as loop unrolling, unconditional computation, unconditional computation w",
+    "seed": 1234,
+    "server": "llama-server-windows-x64.exe",
+    "server_sha256": "F87016B472BC0FEBE78BF2E36155F5640DB9C3B1F94AA2B7D7C54BFCDA10EEDA",
+    "startup_seconds": 7.141,
+    "status": "measured",
+    "target": {
+      "meets_40_tok_s": false,
+      "ms_per_token": 235.612,
+      "speedup_needed": 9.424,
+      "target_ms_per_token": 25.0
+    },
+    "threads": 6,
+    "tokens_requested": 220,
+    "warnings": [
+      "0.05.027.391 W llama_context: n_ctx_seq (65536) < n_ctx_train (128000) -- the full capacity of the model will not be utilized",
+      "0.05.078.421 W llama_kv_cache: SSD KV prototype uses a CPU-addressable mmap file; CPU attention still dereferences KV pages as memory"
+    ]
+  },
+  "lfm2.5_8b_a1b_stock_auto_parallel_350": {
+    "command": [
+      "llama-server-windows-x64.exe",
+      "-m",
+      "<USER_HOME>\\.diskllm\\models\\lfm2.5-8b\\LFM2.5-8B-A1B-Q4_K_M.gguf",
+      "-ngl",
+      "0",
+      "-c",
+      "65536",
+      "-t",
+      "6",
+      "-tb",
+      "6",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8097",
+      "--no-repack"
+    ],
+    "context": 65536,
+    "generation_tok_s": 4.367535336168571,
+    "generation_tokens": 350,
+    "kv": {
+      "files": 0,
+      "logical_mb": 0.0
+    },
+    "log": "benchmarks\\runtime\\lfm_profile\\server.log",
+    "memory": {
+      "private_mb": 1009.046875,
+      "working_set_mb": 4682.6015625
+    },
+    "mode": "stock",
+    "model": "<USER_HOME>\\.diskllm\\models\\lfm2.5-8b\\LFM2.5-8B-A1B-Q4_K_M.gguf",
+    "model_sha256": "4923EC14F06B968B74D663E5949867D2D9C3BF13A20B8BE1A9F9AF39989B2BB0",
+    "parallel": 0,
+    "prompt_tok_s": 5.08917675927862,
+    "prompt_tokens": 23,
+    "response_preview": " performance considerations for optimization. optimization techniques for conditional-compute models, techniques for handling conditional-compute models on CPUs, such as loop unrolling, unconditional computation, unconditional computation w",
+    "seed": 1234,
+    "server": "llama-server-windows-x64.exe",
+    "server_sha256": "F87016B472BC0FEBE78BF2E36155F5640DB9C3B1F94AA2B7D7C54BFCDA10EEDA",
+    "startup_seconds": 8.672,
+    "status": "measured",
+    "target": {
+      "meets_40_tok_s": false,
+      "ms_per_token": 228.962,
+      "speedup_needed": 9.158,
+      "target_ms_per_token": 25.0
+    },
+    "threads": 6,
+    "tokens_requested": 350,
+    "warnings": [
+      "0.05.310.657 W llama_context: n_ctx_seq (65536) < n_ctx_train (128000) -- the full capacity of the model will not be utilized"
+    ]
+  },
+  "lfm2.5_8b_a1b_stock_mcp_prompt": {
+    "command": [
+      "llama-server-windows-x64.exe",
+      "-m",
+      "<USER_HOME>\\.diskllm\\models\\lfm2.5-8b\\LFM2.5-8B-A1B-Q4_K_M.gguf",
+      "-ngl",
+      "0",
+      "-c",
+      "65536",
+      "-t",
+      "6",
+      "-tb",
+      "6",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8097",
+      "--no-repack"
+    ],
+    "context": 65536,
+    "generation_tok_s": 5.070751621148105,
+    "generation_tokens": 220,
+    "kv": {
+      "files": 0,
+      "logical_mb": 0.0
+    },
+    "log": "benchmarks\\runtime\\lfm_profile\\server.log",
+    "memory": {
+      "private_mb": 1009.77734375,
+      "working_set_mb": 5344.9140625
+    },
+    "mode": "stock",
+    "model": "<USER_HOME>\\.diskllm\\models\\lfm2.5-8b\\LFM2.5-8B-A1B-Q4_K_M.gguf",
+    "model_sha256": "4923EC14F06B968B74D663E5949867D2D9C3BF13A20B8BE1A9F9AF39989B2BB0",
+    "parallel": 0,
+    "prompt_tok_s": 7.204195723589419,
+    "prompt_tokens": 17,
+    "response_preview": "? yes, and explain how it works and what are the key features? features like context window size, window size limit, limit on number of tokens, number of messages, messages can be sent by both client and server, both can send messages, mess",
+    "seed": 1234,
+    "server": "llama-server-windows-x64.exe",
+    "server_sha256": "F87016B472BC0FEBE78BF2E36155F5640DB9C3B1F94AA2B7D7C54BFCDA10EEDA",
+    "startup_seconds": 7.156,
+    "status": "measured",
+    "target": {
+      "meets_40_tok_s": false,
+      "ms_per_token": 197.209,
+      "speedup_needed": 7.888,
+      "target_ms_per_token": 25.0
+    },
+    "threads": 6,
+    "tokens_requested": 220,
+    "warnings": [
+      "0.04.326.378 W llama_context: n_ctx_seq (65536) < n_ctx_train (128000) -- the full capacity of the model will not be utilized"
+    ]
+  }
+}

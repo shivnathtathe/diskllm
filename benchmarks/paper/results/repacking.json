@@ -1,0 +1,1984 @@
+{
+  "acceptance": {
+    "decision": "reject",
+    "default_repack": false,
+    "formula": "CV = sample stdev / sample mean; combined noise percent = sqrt(CV_baseline^2 + CV_repack^2) * 100; threshold = max(3%, combined noise percent)",
+    "original_order": {
+      "contexts": {
+        "262144": {
+          "pooled": {
+            "baseline_median_tok_s": 2.3285288478014645,
+            "combined_noise_percent": 12.291467177294106,
+            "improvement_percent": 68.2278950438719,
+            "repack_median_tok_s": 3.9172350661457274,
+            "strictly_exceeds_threshold": true,
+            "threshold_percent": 12.291467177294106
+          },
+          "prompt_stratified": {
+            "code": {
+              "baseline_median_tok_s": 2.3352732585661258,
+              "favors_repack": true,
+              "improvement_percent": 75.48398947625724,
+              "repack_median_tok_s": 4.0980306793040295
+            },
+            "factual": {
+              "baseline_median_tok_s": 2.1772347185178105,
+              "favors_repack": true,
+              "improvement_percent": 82.19567349543925,
+              "repack_median_tok_s": 3.966827458980056
+            },
+            "repetition": {
+              "baseline_median_tok_s": 2.1407461586304968,
+              "favors_repack": true,
+              "improvement_percent": 79.93348764136339,
+              "repack_median_tok_s": 3.8519192247723666
+            }
+          }
+        },
+        "65536": {
+          "pooled": {
+            "baseline_median_tok_s": 2.423023196349993,
+            "combined_noise_percent": 43.34679156673516,
+            "improvement_percent": 62.222404345102554,
+            "repack_median_tok_s": 3.9306864869585136,
+            "strictly_exceeds_threshold": true,
+            "threshold_percent": 43.34679156673516
+          },
+          "prompt_stratified": {
+            "code": {
+              "baseline_median_tok_s": 2.313213771024222,
+              "favors_repack": true,
+              "improvement_percent": 82.48055036048747,
+              "repack_median_tok_s": 4.221165220379587
+            },
+            "factual": {
+              "baseline_median_tok_s": 3.0876230179389985,
+              "favors_repack": true,
+              "improvement_percent": 23.181414495519004,
+              "repack_median_tok_s": 3.8033777077864905
+            },
+            "repetition": {
+              "baseline_median_tok_s": 2.423023196349993,
+              "favors_repack": true,
+              "improvement_percent": 57.13969723955037,
+              "repack_median_tok_s": 3.807531314788455
+            }
+          }
+        }
+      },
+      "execution_order": [
+        "baseline",
+        "step1_repack"
+      ],
+      "supports_repack": true
+    },
+    "private_ram_assessment": {
+      "acceptable_for_testing": true,
+      "baseline_observed_snapshot_mb": 270.78125,
+      "repack_observed_snapshot_mb": 3254.29296875,
+      "sampling": "One post-request observed snapshot per configuration; no peak sampling was performed."
+    },
+    "quality_passed": true,
+    "reason": "Reverse-order confirmation does not reproduce the original acceptance: repack loses at 65536 for every prompt category and its 262144 pooled improvement is below combined noise. Repacking is rejected and disabled by default.",
+    "reverse_order": {
+      "contexts": {
+        "262144": {
+          "pooled": {
+            "baseline_median_tok_s": 2.5987448520966407,
+            "combined_noise_percent": 8.272740236474275,
+            "improvement_percent": 2.954883175973033,
+            "repack_median_tok_s": 2.6755347265177094,
+            "strictly_exceeds_threshold": false,
+            "threshold_percent": 8.272740236474275
+          },
+          "prompt_stratified": {
+            "code": {
+              "baseline_median_tok_s": 2.785590631239416,
+              "favors_repack": true,
+              "improvement_percent": 1.0486460638642114,
+              "repack_median_tok_s": 2.814801617749278
+            },
+            "factual": {
+              "baseline_median_tok_s": 2.5487216249509648,
+              "favors_repack": true,
+              "improvement_percent": 3.1771127946191413,
+              "repack_median_tok_s": 2.629697385796507
+            },
+            "repetition": {
+              "baseline_median_tok_s": 2.576853544224277,
+              "favors_repack": true,
+              "improvement_percent": 3.0940280201979586,
+              "repack_median_tok_s": 2.65658211492204
+            }
+          }
+        },
+        "65536": {
+          "pooled": {
+            "baseline_median_tok_s": 2.7178896130732406,
+            "combined_noise_percent": 15.632951435643887,
+            "improvement_percent": -13.21996861693936,
+            "repack_median_tok_s": 2.3585854591819038,
+            "strictly_exceeds_threshold": false,
+            "threshold_percent": 15.632951435643887
+          },
+          "prompt_stratified": {
+            "code": {
+              "baseline_median_tok_s": 2.8208220472796324,
+              "favors_repack": false,
+              "improvement_percent": -13.874069981573278,
+              "repack_median_tok_s": 2.4294592223844083
+            },
+            "factual": {
+              "baseline_median_tok_s": 2.7178896130732406,
+              "favors_repack": false,
+              "improvement_percent": -8.274739581888324,
+              "repack_median_tok_s": 2.4929913254682377
+            },
+            "repetition": {
+              "baseline_median_tok_s": 2.564288758962335,
+              "favors_repack": false,
+              "improvement_percent": -15.640794536994507,
+              "repack_median_tok_s": 2.16321362283779
+            }
+          }
+        }
+      },
+      "execution_order": [
+        "step1_repack",
+        "baseline"
+      ],
+      "supports_repack": false
+    }
+  },
+  "baseline": {
+    "kv_allocated_mb": 112.0,
+    "kv_size_mb": 112.0,
+    "notes": "pass",
+    "quality_check": "pass",
+    "ram_mb": 270.78125,
+    "runs": [
+      {
+        "actual_populated_token_counts": [
+          48,
+          35,
+          125,
+          48,
+          35,
+          125,
+          48,
+          35,
+          125,
+          48,
+          35,
+          125,
+          48,
+          35,
+          125
+        ],
+        "command": [
+          "llama.cpp_v2\\build-v2\\bin\\llama-server.exe",
+          "-m",
+          "<USER_HOME>\\.diskllm\\models\\qwen2.5-7b\\Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+          "-ngl",
+          "0",
+          "--kv-backend",
+          "ssd",
+          "--kv-path",
+          "benchmarks\\runtime\\baseline\\65536\\kv",
+          "--kv-window",
+          "2048",
+          "-c",
+          "65536",
+          "--parallel",
+          "1",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8081",
+          "--no-repack"
+        ],
+        "configured_context": 65536,
+        "generation": {
+          "maximum": 6.313658858156227,
+          "median": 2.423023196349993,
+          "minimum": 1.4912886374244847,
+          "samples": [
+            6.313658858156227,
+            2.858107888865333,
+            2.4623474063725412,
+            2.1397968288085125,
+            1.4912886374244847,
+            2.423023196349993,
+            3.144725056688294,
+            3.3795221236439916,
+            3.172532284697971,
+            3.0876230179389985,
+            2.2641989916589575,
+            1.7555653296211957,
+            1.6760761086442395,
+            2.313213771024222,
+            2.034441767488977
+          ],
+          "stdev": 1.1571966335749293
+        },
+        "kv_allocated_mb": 112.0,
+        "kv_logical_mb": 112.0,
+        "log": "benchmarks\\runtime\\baseline\\65536\\server.log",
+        "private_mb": 269.67578125,
+        "prompt": {
+          "maximum": 18.098822154509648,
+          "median": 5.528477957804813,
+          "minimum": 3.5966263644701275,
+          "samples": [
+            18.098822154509648,
+            16.585062018918027,
+            6.47297790643181,
+            4.72951881875538,
+            3.5966263644701275,
+            4.439978155307475,
+            6.419518270178265,
+            6.574201736684959,
+            6.075188968752872,
+            5.8030414569281685,
+            5.528477957804813,
+            3.8739859518938755,
+            4.013485310643763,
+            4.079975683344927,
+            4.632835437361285
+          ],
+          "stdev": 4.434538850113222
+        },
+        "quality_check": "pass",
+        "quality_notes": "pass",
+        "repack": false,
+        "responses": [
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+            "id": "factual",
+            "predicted_n": 34,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+            "id": "repetition",
+            "predicted_n": 110,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+            "id": "factual",
+            "predicted_n": 34,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+            "id": "repetition",
+            "predicted_n": 110,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+            "id": "factual",
+            "predicted_n": 34,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+            "id": "repetition",
+            "predicted_n": 110,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+            "id": "factual",
+            "predicted_n": 34,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+            "id": "repetition",
+            "predicted_n": 110,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+            "id": "factual",
+            "predicted_n": 34,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+            "id": "repetition",
+            "predicted_n": 110,
+            "prompt_n": 15
+          }
+        ],
+        "startup_seconds": 3.07799999999952,
+        "working_set_mb": 4277.625
+      },
+      {
+        "actual_populated_token_counts": [
+          48,
+          35,
+          125,
+          48,
+          35,
+          125,
+          48,
+          35,
+          125,
+          48,
+          35,
+          125,
+          48,
+          35,
+          125
+        ],
+        "command": [
+          "llama.cpp_v2\\build-v2\\bin\\llama-server.exe",
+          "-m",
+          "<USER_HOME>\\.diskllm\\models\\qwen2.5-7b\\Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+          "-ngl",
+          "0",
+          "--kv-backend",
+          "ssd",
+          "--kv-path",
+          "benchmarks\\runtime\\baseline\\262144\\kv",
+          "--kv-window",
+          "2048",
+          "-c",
+          "262144",
+          "--parallel",
+          "1",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8082",
+          "--no-repack"
+        ],
+        "configured_context": 262144,
+        "generation": {
+          "maximum": 2.714885156365408,
+          "median": 2.3285288478014645,
+          "minimum": 1.8242638357668923,
+          "samples": [
+            1.8242638357668923,
+            1.993326343402289,
+            2.038642656892549,
+            2.1772347185178105,
+            2.3285288478014645,
+            2.0996592577517466,
+            2.089637585549148,
+            2.3352732585661258,
+            2.1407461586304968,
+            2.3800105434467076,
+            2.3377797445686843,
+            2.4044568312345413,
+            2.424320555642863,
+            2.714885156365408,
+            2.7042887314992847
+          ],
+          "stdev": 0.24902713710923963
+        },
+        "kv_allocated_mb": 112.0,
+        "kv_logical_mb": 112.0,
+        "log": "benchmarks\\runtime\\baseline\\262144\\server.log",
+        "private_mb": 270.78125,
+        "prompt": {
+          "maximum": 5.326403485124983,
+          "median": 4.745514979895964,
+          "minimum": 4.411367590123453,
+          "samples": [
+            4.411367590123453,
+            4.460168465518685,
+            4.487891220697436,
+            4.54821448469867,
+            4.713991650997009,
+            4.854577883125714,
+            4.634989602725109,
+            4.805877267506342,
+            4.67333250044163,
+            4.745514979895964,
+            5.036060994532516,
+            5.098957161281374,
+            4.839297306377986,
+            5.326403485124983,
+            5.0656354383750255
+          ],
+          "stdev": 0.26354438648980766
+        },
+        "quality_check": "pass",
+        "quality_notes": "pass",
+        "repack": false,
+        "responses": [
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+            "id": "factual",
+            "predicted_n": 34,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+            "id": "repetition",
+            "predicted_n": 110,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+            "id": "factual",
+            "predicted_n": 34,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+            "id": "repetition",
+            "predicted_n": 110,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+            "id": "factual",
+            "predicted_n": 34,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+            "id": "repetition",
+            "predicted_n": 110,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+            "id": "factual",
+            "predicted_n": 34,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+            "id": "repetition",
+            "predicted_n": 110,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+            "id": "factual",
+            "predicted_n": 34,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+            "id": "repetition",
+            "predicted_n": 110,
+            "prompt_n": 15
+          }
+        ],
+        "startup_seconds": 7.859000000000378,
+        "working_set_mb": 4343.37109375
+      }
+    ],
+    "tok_s_256k": 2.3285288478014645,
+    "tok_s_65k": 2.423023196349993
+  },
+  "metadata": {
+    "actual_populated_tokens": {
+      "definition": "prompt_n + predicted_n for each measured response",
+      "observed_values_by_prompt": {
+        "code": [
+          35
+        ],
+        "factual": [
+          48,
+          51
+        ],
+        "repetition": [
+          125,
+          143
+        ]
+      },
+      "recorded_in_each_run": true
+    },
+    "affinity": "not explicitly set; OS default",
+    "benchmark_command": "python benchmarks/phase1_step1.py --server \"llama.cpp_v2/build-v2/bin/llama-server.exe\" --model \"<USER_HOME>/.diskllm/models/qwen2.5-7b/Qwen2.5-7B-Instruct-Q4_K_M.gguf\" --mode both --repetitions 5",
+    "cmake_build_flags": {
+      "CMAKE_BUILD_TYPE": "Release",
+      "GGML_CPU_REPACK": "ON",
+      "GGML_NATIVE": "ON",
+      "_WIN32_WINNT": "0x0A00"
+    },
+    "completed_at_utc": "2026-08-03T07:25:11.155Z",
+    "configured_contexts": [
+      65536,
+      262144
+    ],
+    "effective_slot_context_cap": 32768,
+    "effective_threads_from_logs": {
+      "batch": 6,
+      "http": 11,
+      "inference": 6
+    },
+    "harness_git_head": "c17426e",
+    "llama_cpp_commit": "209cf8ef67fdb06df3b289a9af70239edb22f565",
+    "memory_sampling": "Observed process-memory snapshot after measured requests; not peak sampling.",
+    "model": {
+      "description": "Qwen2.5 7B Instruct Q4_K_M GGUF",
+      "path": "<USER_HOME>/.diskllm/models/qwen2.5-7b/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+      "registry_key": "qwen2.5:7b",
+      "sha256": "65B8FCD92AF6B4FEFA935C625D1AC27EA29DCB6EE14589C55A8F115CEAAA1423",
+      "size_bytes": 4683074240,
+      "source_url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf?download=true"
+    },
+    "request_contract": {
+      "cache_prompt": false,
+      "n_predict": 128,
+      "prompts": [
+        "factual",
+        "code",
+        "repetition"
+      ],
+      "repetitions": 5,
+      "seed": 1234,
+      "temperature": 0,
+      "warmups_per_configuration": 1
+    },
+    "reverse_order_completed_at_utc": "2026-08-03T08:13:40.266853Z",
+    "runtime_observation": "The server accepted 65536 and 262144 configuration values but logged that each slot exceeded the model's 32768-token training context and was capped to 32768.",
+    "server": {
+      "path": "llama.cpp_v2/build-v2/bin/llama-server.exe",
+      "sha256": "8D98FE3A5C8173CDF6CCF6FFF03718AD583317D86BF822F7DC03271C1739A537",
+      "size_bytes": 20766580
+    },
+    "server_compiler": "GNU 15.2.0 for Windows AMD64",
+    "server_version": "9493 (209cf8ef6)",
+    "uncollected_metrics": {
+      "cpu_utilization": "not collected",
+      "page_faults": "not collected",
+      "ssd_throughput": "not collected"
+    }
+  },
+  "prompt_stratified_analysis": {
+    "original_order": {
+      "262144": {
+        "pooled": {
+          "baseline_median_tok_s": 2.3285288478014645,
+          "combined_noise_percent": 12.291467177294106,
+          "improvement_percent": 68.2278950438719,
+          "repack_median_tok_s": 3.9172350661457274,
+          "strictly_exceeds_threshold": true,
+          "threshold_percent": 12.291467177294106
+        },
+        "prompt_stratified": {
+          "code": {
+            "baseline_median_tok_s": 2.3352732585661258,
+            "favors_repack": true,
+            "improvement_percent": 75.48398947625724,
+            "repack_median_tok_s": 4.0980306793040295
+          },
+          "factual": {
+            "baseline_median_tok_s": 2.1772347185178105,
+            "favors_repack": true,
+            "improvement_percent": 82.19567349543925,
+            "repack_median_tok_s": 3.966827458980056
+          },
+          "repetition": {
+            "baseline_median_tok_s": 2.1407461586304968,
+            "favors_repack": true,
+            "improvement_percent": 79.93348764136339,
+            "repack_median_tok_s": 3.8519192247723666
+          }
+        }
+      },
+      "65536": {
+        "pooled": {
+          "baseline_median_tok_s": 2.423023196349993,
+          "combined_noise_percent": 43.34679156673516,
+          "improvement_percent": 62.222404345102554,
+          "repack_median_tok_s": 3.9306864869585136,
+          "strictly_exceeds_threshold": true,
+          "threshold_percent": 43.34679156673516
+        },
+        "prompt_stratified": {
+          "code": {
+            "baseline_median_tok_s": 2.313213771024222,
+            "favors_repack": true,
+            "improvement_percent": 82.48055036048747,
+            "repack_median_tok_s": 4.221165220379587
+          },
+          "factual": {
+            "baseline_median_tok_s": 3.0876230179389985,
+            "favors_repack": true,
+            "improvement_percent": 23.181414495519004,
+            "repack_median_tok_s": 3.8033777077864905
+          },
+          "repetition": {
+            "baseline_median_tok_s": 2.423023196349993,
+            "favors_repack": true,
+            "improvement_percent": 57.13969723955037,
+            "repack_median_tok_s": 3.807531314788455
+          }
+        }
+      }
+    },
+    "reverse_order": {
+      "262144": {
+        "pooled": {
+          "baseline_median_tok_s": 2.5987448520966407,
+          "combined_noise_percent": 8.272740236474275,
+          "improvement_percent": 2.954883175973033,
+          "repack_median_tok_s": 2.6755347265177094,
+          "strictly_exceeds_threshold": false,
+          "threshold_percent": 8.272740236474275
+        },
+        "prompt_stratified": {
+          "code": {
+            "baseline_median_tok_s": 2.785590631239416,
+            "favors_repack": true,
+            "improvement_percent": 1.0486460638642114,
+            "repack_median_tok_s": 2.814801617749278
+          },
+          "factual": {
+            "baseline_median_tok_s": 2.5487216249509648,
+            "favors_repack": true,
+            "improvement_percent": 3.1771127946191413,
+            "repack_median_tok_s": 2.629697385796507
+          },
+          "repetition": {
+            "baseline_median_tok_s": 2.576853544224277,
+            "favors_repack": true,
+            "improvement_percent": 3.0940280201979586,
+            "repack_median_tok_s": 2.65658211492204
+          }
+        }
+      },
+      "65536": {
+        "pooled": {
+          "baseline_median_tok_s": 2.7178896130732406,
+          "combined_noise_percent": 15.632951435643887,
+          "improvement_percent": -13.21996861693936,
+          "repack_median_tok_s": 2.3585854591819038,
+          "strictly_exceeds_threshold": false,
+          "threshold_percent": 15.632951435643887
+        },
+        "prompt_stratified": {
+          "code": {
+            "baseline_median_tok_s": 2.8208220472796324,
+            "favors_repack": false,
+            "improvement_percent": -13.874069981573278,
+            "repack_median_tok_s": 2.4294592223844083
+          },
+          "factual": {
+            "baseline_median_tok_s": 2.7178896130732406,
+            "favors_repack": false,
+            "improvement_percent": -8.274739581888324,
+            "repack_median_tok_s": 2.4929913254682377
+          },
+          "repetition": {
+            "baseline_median_tok_s": 2.564288758962335,
+            "favors_repack": false,
+            "improvement_percent": -15.640794536994507,
+            "repack_median_tok_s": 2.16321362283779
+          }
+        }
+      }
+    }
+  },
+  "reverse_order_confirmation": {
+    "analysis": {
+      "262144": {
+        "pooled": {
+          "baseline_median_tok_s": 2.5987448520966407,
+          "combined_noise_percent": 8.272740236474275,
+          "improvement_percent": 2.954883175973033,
+          "repack_median_tok_s": 2.6755347265177094,
+          "strictly_exceeds_threshold": false,
+          "threshold_percent": 8.272740236474275
+        },
+        "prompt_stratified": {
+          "code": {
+            "baseline_median_tok_s": 2.785590631239416,
+            "favors_repack": true,
+            "improvement_percent": 1.0486460638642114,
+            "repack_median_tok_s": 2.814801617749278
+          },
+          "factual": {
+            "baseline_median_tok_s": 2.5487216249509648,
+            "favors_repack": true,
+            "improvement_percent": 3.1771127946191413,
+            "repack_median_tok_s": 2.629697385796507
+          },
+          "repetition": {
+            "baseline_median_tok_s": 2.576853544224277,
+            "favors_repack": true,
+            "improvement_percent": 3.0940280201979586,
+            "repack_median_tok_s": 2.65658211492204
+          }
+        }
+      },
+      "65536": {
+        "pooled": {
+          "baseline_median_tok_s": 2.7178896130732406,
+          "combined_noise_percent": 15.632951435643887,
+          "improvement_percent": -13.21996861693936,
+          "repack_median_tok_s": 2.3585854591819038,
+          "strictly_exceeds_threshold": false,
+          "threshold_percent": 15.632951435643887
+        },
+        "prompt_stratified": {
+          "code": {
+            "baseline_median_tok_s": 2.8208220472796324,
+            "favors_repack": false,
+            "improvement_percent": -13.874069981573278,
+            "repack_median_tok_s": 2.4294592223844083
+          },
+          "factual": {
+            "baseline_median_tok_s": 2.7178896130732406,
+            "favors_repack": false,
+            "improvement_percent": -8.274739581888324,
+            "repack_median_tok_s": 2.4929913254682377
+          },
+          "repetition": {
+            "baseline_median_tok_s": 2.564288758962335,
+            "favors_repack": false,
+            "improvement_percent": -15.640794536994507,
+            "repack_median_tok_s": 2.16321362283779
+          }
+        }
+      }
+    },
+    "baseline": {
+      "kv_allocated_mb": 112.0,
+      "kv_size_mb": 112.0,
+      "notes": "pass",
+      "quality_check": "pass",
+      "ram_mb": 270.70703125,
+      "runs": [
+        {
+          "actual_populated_token_counts": [
+            48,
+            35,
+            125,
+            48,
+            35,
+            125,
+            48,
+            35,
+            125,
+            48,
+            35,
+            125,
+            48,
+            35,
+            125
+          ],
+          "command": [
+            "llama.cpp_v2\\build-v2\\bin\\llama-server.exe",
+            "-m",
+            "<USER_HOME>\\.diskllm\\models\\qwen2.5-7b\\Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+            "-ngl",
+            "0",
+            "--kv-backend",
+            "ssd",
+            "--kv-path",
+            "benchmarks\\runtime\\reverse-order\\baseline\\65536\\kv",
+            "--kv-window",
+            "2048",
+            "-c",
+            "65536",
+            "--parallel",
+            "1",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8081",
+            "--no-repack"
+          ],
+          "configured_context": 65536,
+          "generation": {
+            "maximum": 3.3063644208737397,
+            "median": 2.7178896130732406,
+            "minimum": 2.5039761668602583,
+            "samples": [
+              2.788571874742929,
+              3.3063644208737397,
+              2.5299465169306323,
+              2.5252682800457165,
+              2.688487910581525,
+              2.8269864019127082,
+              2.911437995190647,
+              2.7922472761627817,
+              2.5456357863072054,
+              2.7178896130732406,
+              3.216334438238811,
+              2.628150280117814,
+              2.5039761668602583,
+              2.8208220472796324,
+              2.564288758962335
+            ],
+            "stdev": 0.24227411898468812
+          },
+          "kv_allocated_mb": 112.0,
+          "kv_logical_mb": 112.0,
+          "log": "benchmarks\\runtime\\reverse-order\\baseline\\65536\\server.log",
+          "private_mb": 270.0625,
+          "prompt": {
+            "maximum": 5.993558922011811,
+            "median": 5.647827814045897,
+            "minimum": 4.236562380657551,
+            "samples": [
+              5.732897742302971,
+              5.948558845953145,
+              5.932485937042086,
+              5.095964287482273,
+              5.857809485160378,
+              5.19239376621974,
+              5.956169400264795,
+              5.993558922011811,
+              5.486458688429132,
+              4.767723330377345,
+              5.647827814045897,
+              5.884683737480336,
+              4.236562380657551,
+              5.352325763955298,
+              5.339205035083916
+            ],
+            "stdev": 0.5091927212003765
+          },
+          "quality_check": "pass",
+          "quality_notes": "pass",
+          "repack": false,
+          "responses": [
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+              "id": "factual",
+              "predicted_n": 34,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+              "id": "repetition",
+              "predicted_n": 110,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+              "id": "factual",
+              "predicted_n": 34,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+              "id": "repetition",
+              "predicted_n": 110,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+              "id": "factual",
+              "predicted_n": 34,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+              "id": "repetition",
+              "predicted_n": 110,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+              "id": "factual",
+              "predicted_n": 34,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+              "id": "repetition",
+              "predicted_n": 110,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+              "id": "factual",
+              "predicted_n": 34,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+              "id": "repetition",
+              "predicted_n": 110,
+              "prompt_n": 15
+            }
+          ],
+          "startup_seconds": 6.125,
+          "working_set_mb": 4336.26171875
+        },
+        {
+          "actual_populated_token_counts": [
+            48,
+            35,
+            125,
+            48,
+            35,
+            125,
+            48,
+            35,
+            125,
+            48,
+            35,
+            125,
+            48,
+            35,
+            125
+          ],
+          "command": [
+            "llama.cpp_v2\\build-v2\\bin\\llama-server.exe",
+            "-m",
+            "<USER_HOME>\\.diskllm\\models\\qwen2.5-7b\\Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+            "-ngl",
+            "0",
+            "--kv-backend",
+            "ssd",
+            "--kv-path",
+            "benchmarks\\runtime\\reverse-order\\baseline\\262144\\kv",
+            "--kv-window",
+            "2048",
+            "-c",
+            "262144",
+            "--parallel",
+            "1",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8082",
+            "--no-repack"
+          ],
+          "configured_context": 262144,
+          "generation": {
+            "maximum": 2.791378908340968,
+            "median": 2.5987448520966407,
+            "minimum": 2.421272330184065,
+            "samples": [
+              2.421272330184065,
+              2.7212909804411214,
+              2.576853544224277,
+              2.5487216249509648,
+              2.791378908340968,
+              2.590604935691176,
+              2.494803288062682,
+              2.789894673270511,
+              2.6203553011217027,
+              2.684459050708958,
+              2.785590631239416,
+              2.4744608088036095,
+              2.5987448520966407,
+              2.7722057348456963,
+              2.5369089111785295
+            ],
+            "stdev": 0.12362859828378933
+          },
+          "kv_allocated_mb": 112.0,
+          "kv_logical_mb": 112.0,
+          "log": "benchmarks\\runtime\\reverse-order\\baseline\\262144\\server.log",
+          "private_mb": 270.70703125,
+          "prompt": {
+            "maximum": 5.973660141217326,
+            "median": 5.309822450915432,
+            "minimum": 4.857903620271708,
+            "samples": [
+              4.972763464112276,
+              4.857903620271708,
+              5.300079925205272,
+              5.136958656289032,
+              5.272435531294541,
+              5.797722113633035,
+              5.309822450915432,
+              5.380988965983181,
+              5.584792981032182,
+              5.656645649534437,
+              5.973660141217326,
+              5.845943032454337,
+              5.2285999938003735,
+              5.22572216577152,
+              5.582589763391237
+            ],
+            "stdev": 0.3227682316985237
+          },
+          "quality_check": "pass",
+          "quality_notes": "pass",
+          "repack": false,
+          "responses": [
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+              "id": "factual",
+              "predicted_n": 34,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+              "id": "repetition",
+              "predicted_n": 110,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+              "id": "factual",
+              "predicted_n": 34,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+              "id": "repetition",
+              "predicted_n": 110,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+              "id": "factual",
+              "predicted_n": 34,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+              "id": "repetition",
+              "predicted_n": 110,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+              "id": "factual",
+              "predicted_n": 34,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+              "id": "repetition",
+              "predicted_n": 110,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters shorter wavelength blue light more than longer wavelength red light, a phenomenon known as Rayleigh scattering.",
+              "id": "factual",
+              "predicted_n": 34,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating the boot process of a computer by installing the operating system and essential applications on an NVMe SSD, which can significantly reduce the time it takes to start up.\n2. Improving the performance of a gaming PC by using an NVMe SSD as the primary storage device for game files, allowing for faster loading times and smoother gameplay.\n3. Enhancing the efficiency of a workstation or server by utilizing an NVMe SSD for caching frequently accessed data, which can improve overall system performance and reduce the load on slower storage devices.",
+              "id": "repetition",
+              "predicted_n": 110,
+              "prompt_n": 15
+            }
+          ],
+          "startup_seconds": 7.625,
+          "working_set_mb": 4317.15234375
+        }
+      ],
+      "tok_s_256k": 2.5987448520966407,
+      "tok_s_65k": 2.7178896130732406
+    },
+    "execution_order": [
+      "step1_repack",
+      "baseline"
+    ],
+    "invocation_common": {
+      "model": "<USER_HOME>/.diskllm/models/qwen2.5-7b/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+      "repetitions": 5,
+      "results": "benchmarks/reverse-order.tmp",
+      "runtime_dir": "benchmarks/runtime/reverse-order",
+      "server": "llama.cpp_v2/build-v2/bin/llama-server.exe"
+    },
+    "runtime_dir": "benchmarks/runtime/reverse-order",
+    "step1_repack": {
+      "kv_allocated_mb": 112.0,
+      "kv_size_mb": 112.0,
+      "notes": "pass",
+      "quality_check": "pass",
+      "ram_mb": 3254.03515625,
+      "runs": [
+        {
+          "actual_populated_token_counts": [
+            51,
+            35,
+            143,
+            51,
+            35,
+            143,
+            51,
+            35,
+            143,
+            51,
+            35,
+            143,
+            51,
+            35,
+            143
+          ],
+          "command": [
+            "llama.cpp_v2\\build-v2\\bin\\llama-server.exe",
+            "-m",
+            "<USER_HOME>\\.diskllm\\models\\qwen2.5-7b\\Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+            "-ngl",
+            "0",
+            "--kv-backend",
+            "ssd",
+            "--kv-path",
+            "benchmarks\\runtime\\reverse-order\\step1_repack\\65536\\kv",
+            "--kv-window",
+            "2048",
+            "-c",
+            "65536",
+            "--parallel",
+            "1",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8083"
+          ],
+          "configured_context": 65536,
+          "generation": {
+            "maximum": 2.8918160667424897,
+            "median": 2.3585854591819038,
+            "minimum": 1.743327797413004,
+            "samples": [
+              2.549145808797805,
+              2.3585854591819038,
+              2.2407648234514523,
+              2.176123176570517,
+              1.743327797413004,
+              2.161215389190823,
+              2.4929913254682377,
+              2.5352334062635475,
+              2.16321362283779,
+              2.8918160667424897,
+              2.745164594417272,
+              2.4777317248750697,
+              2.086693544407461,
+              2.4294592223844083,
+              1.947837638480604
+            ],
+            "stdev": 0.301716508710484
+          },
+          "kv_allocated_mb": 112.0,
+          "kv_logical_mb": 112.0,
+          "log": "benchmarks\\runtime\\reverse-order\\step1_repack\\65536\\server.log",
+          "private_mb": 3254.03515625,
+          "prompt": {
+            "maximum": 6.754948844397126,
+            "median": 4.806301253194989,
+            "minimum": 3.3370975794029,
+            "samples": [
+              4.589665842821648,
+              4.992577701150956,
+              4.2557549865390465,
+              4.210606095694445,
+              3.905807545239016,
+              3.3370975794029,
+              5.368703373769895,
+              5.632845497619653,
+              4.888969864715686,
+              5.57010192092922,
+              6.754948844397126,
+              4.806301253194989,
+              3.5808987697822277,
+              6.625039336171058,
+              4.634997070681851
+            ],
+            "stdev": 0.994981809966768
+          },
+          "quality_check": "pass",
+          "quality_notes": "pass",
+          "repack": true,
+          "responses": [
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+              "id": "factual",
+              "predicted_n": 37,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+              "id": "repetition",
+              "predicted_n": 128,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+              "id": "factual",
+              "predicted_n": 37,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+              "id": "repetition",
+              "predicted_n": 128,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+              "id": "factual",
+              "predicted_n": 37,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+              "id": "repetition",
+              "predicted_n": 128,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+              "id": "factual",
+              "predicted_n": 37,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+              "id": "repetition",
+              "predicted_n": 128,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+              "id": "factual",
+              "predicted_n": 37,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+              "id": "repetition",
+              "predicted_n": 128,
+              "prompt_n": 15
+            }
+          ],
+          "startup_seconds": 61.48399999999856,
+          "working_set_mb": 4288.77734375
+        },
+        {
+          "actual_populated_token_counts": [
+            51,
+            35,
+            143,
+            51,
+            35,
+            143,
+            51,
+            35,
+            143,
+            51,
+            35,
+            143,
+            51,
+            35,
+            143
+          ],
+          "command": [
+            "llama.cpp_v2\\build-v2\\bin\\llama-server.exe",
+            "-m",
+            "<USER_HOME>\\.diskllm\\models\\qwen2.5-7b\\Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+            "-ngl",
+            "0",
+            "--kv-backend",
+            "ssd",
+            "--kv-path",
+            "benchmarks\\runtime\\reverse-order\\step1_repack\\262144\\kv",
+            "--kv-window",
+            "2048",
+            "-c",
+            "262144",
+            "--parallel",
+            "1",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8084"
+          ],
+          "configured_context": 262144,
+          "generation": {
+            "maximum": 3.039432162555984,
+            "median": 2.6755347265177094,
+            "minimum": 2.4651302331633436,
+            "samples": [
+              2.545401536060394,
+              2.951197266010853,
+              2.4985382087491583,
+              2.629697385796507,
+              2.6941994836012,
+              2.6755347265177094,
+              2.4651302331633436,
+              2.5860024554853904,
+              2.65658211492204,
+              2.998853870470748,
+              3.039432162555984,
+              2.476942279775352,
+              2.6838631206596673,
+              2.814801617749278,
+              2.6960856227927246
+            ],
+            "stdev": 0.1833090930321026
+          },
+          "kv_allocated_mb": 112.0,
+          "kv_logical_mb": 112.0,
+          "log": "benchmarks\\runtime\\reverse-order\\step1_repack\\262144\\server.log",
+          "private_mb": 3253.6875,
+          "prompt": {
+            "maximum": 8.702357613716849,
+            "median": 5.689589644036515,
+            "minimum": 4.47839064553762,
+            "samples": [
+              4.792183537891111,
+              8.702357613716849,
+              5.402405366965588,
+              4.5332589015395595,
+              6.025875107712517,
+              4.704956860250549,
+              4.47839064553762,
+              5.918646234623028,
+              6.01596637475861,
+              5.88976711860813,
+              7.885588867300873,
+              5.30747437462914,
+              4.80772202575428,
+              6.912304362585693,
+              5.689589644036515
+            ],
+            "stdev": 1.227472718427529
+          },
+          "quality_check": "pass",
+          "quality_notes": "pass",
+          "repack": true,
+          "responses": [
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+              "id": "factual",
+              "predicted_n": 37,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+              "id": "repetition",
+              "predicted_n": 128,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+              "id": "factual",
+              "predicted_n": 37,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+              "id": "repetition",
+              "predicted_n": 128,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+              "id": "factual",
+              "predicted_n": 37,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+              "id": "repetition",
+              "predicted_n": 128,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+              "id": "factual",
+              "predicted_n": 37,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+              "id": "repetition",
+              "predicted_n": 128,
+              "prompt_n": 15
+            },
+            {
+              "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+              "id": "factual",
+              "predicted_n": 37,
+              "prompt_n": 14
+            },
+            {
+              "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+              "id": "code",
+              "predicted_n": 17,
+              "prompt_n": 18
+            },
+            {
+              "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+              "id": "repetition",
+              "predicted_n": 128,
+              "prompt_n": 15
+            }
+          ],
+          "startup_seconds": 42.03199999999924,
+          "working_set_mb": 4625.64453125
+        }
+      ],
+      "tok_s_256k": 2.6755347265177094,
+      "tok_s_65k": 2.3585854591819038
+    },
+    "temporary_results_path": "benchmarks/reverse-order.tmp (deleted after merge)"
+  },
+  "step1_repack": {
+    "kv_allocated_mb": 112.0,
+    "kv_size_mb": 112.0,
+    "notes": "Original-order pass was not reproduced in reverse order; repacking rejected.",
+    "quality_check": "pass",
+    "ram_mb": 3254.29296875,
+    "runs": [
+      {
+        "actual_populated_token_counts": [
+          51,
+          35,
+          143,
+          51,
+          35,
+          143,
+          51,
+          35,
+          143,
+          51,
+          35,
+          143,
+          51,
+          35,
+          143
+        ],
+        "command": [
+          "llama.cpp_v2\\build-v2\\bin\\llama-server.exe",
+          "-m",
+          "<USER_HOME>\\.diskllm\\models\\qwen2.5-7b\\Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+          "-ngl",
+          "0",
+          "--kv-backend",
+          "ssd",
+          "--kv-path",
+          "benchmarks\\runtime\\step1_repack\\65536\\kv",
+          "--kv-window",
+          "2048",
+          "-c",
+          "65536",
+          "--parallel",
+          "1",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8083"
+        ],
+        "configured_context": 65536,
+        "generation": {
+          "maximum": 4.265222579385828,
+          "median": 3.9306864869585136,
+          "minimum": 3.354023052003141,
+          "samples": [
+            3.783110008851455,
+            4.143117915573006,
+            3.6640007149381395,
+            3.9306864869585136,
+            4.222374062105161,
+            3.9424022424383955,
+            3.6173398063510906,
+            3.354023052003141,
+            3.6930004139622654,
+            4.003187402726604,
+            4.221165220379587,
+            3.807531314788455,
+            3.8033777077864905,
+            4.265222579385828,
+            3.953255349812293
+          ],
+          "stdev": 0.2568009281982975
+        },
+        "kv_allocated_mb": 112.0,
+        "kv_logical_mb": 112.0,
+        "log": "benchmarks\\runtime\\step1_repack\\65536\\server.log",
+        "private_mb": 3254.29296875,
+        "prompt": {
+          "maximum": 10.177437976996728,
+          "median": 8.303629405698171,
+          "minimum": 6.966179199984077,
+          "samples": [
+            7.181273291049312,
+            9.434936416391,
+            8.303629405698171,
+            6.966179199984077,
+            10.177437976996728,
+            8.476079937344817,
+            8.163331945566902,
+            7.404725860593694,
+            7.439136703063883,
+            8.516602508261105,
+            10.12957983628348,
+            8.388365672347081,
+            7.516128807120565,
+            10.07401039637873,
+            8.12741621311169
+          ],
+          "stdev": 1.0827708370794245
+        },
+        "quality_check": "pass",
+        "quality_notes": "pass",
+        "repack": true,
+        "responses": [
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+            "id": "factual",
+            "predicted_n": 37,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+            "id": "repetition",
+            "predicted_n": 128,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+            "id": "factual",
+            "predicted_n": 37,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+            "id": "repetition",
+            "predicted_n": 128,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+            "id": "factual",
+            "predicted_n": 37,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+            "id": "repetition",
+            "predicted_n": 128,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+            "id": "factual",
+            "predicted_n": 37,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+            "id": "repetition",
+            "predicted_n": 128,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+            "id": "factual",
+            "predicted_n": 37,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+            "id": "repetition",
+            "predicted_n": 128,
+            "prompt_n": 15
+          }
+        ],
+        "startup_seconds": 6.67200000000048,
+        "working_set_mb": 7333.19921875
+      },
+      {
+        "actual_populated_token_counts": [
+          51,
+          35,
+          143,
+          51,
+          35,
+          143,
+          51,
+          35,
+          143,
+          51,
+          35,
+          143,
+          51,
+          35,
+          143
+        ],
+        "command": [
+          "llama.cpp_v2\\build-v2\\bin\\llama-server.exe",
+          "-m",
+          "<USER_HOME>\\.diskllm\\models\\qwen2.5-7b\\Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+          "-ngl",
+          "0",
+          "--kv-backend",
+          "ssd",
+          "--kv-path",
+          "benchmarks\\runtime\\step1_repack\\262144\\kv",
+          "--kv-window",
+          "2048",
+          "-c",
+          "262144",
+          "--parallel",
+          "1",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8084"
+        ],
+        "configured_context": 262144,
+        "generation": {
+          "maximum": 4.23199813792082,
+          "median": 3.9172350661457274,
+          "minimum": 3.3804448029041603,
+          "samples": [
+            3.7913048574915105,
+            3.3804448029041603,
+            3.73364503046596,
+            3.737401673507459,
+            3.821658914693829,
+            3.8034925570405025,
+            3.966827458980056,
+            4.22039184103919,
+            3.8519192247723666,
+            4.055324712589821,
+            4.23199813792082,
+            3.9172350661457274,
+            4.008359487878991,
+            4.0980306793040295,
+            3.9191694569571243
+          ],
+          "stdev": 0.21491239767369738
+        },
+        "kv_allocated_mb": 112.0,
+        "kv_logical_mb": 112.0,
+        "log": "benchmarks\\runtime\\step1_repack\\262144\\server.log",
+        "private_mb": 3253.3515625,
+        "prompt": {
+          "maximum": 10.289824335548884,
+          "median": 8.588414000488967,
+          "minimum": 6.713900555623226,
+          "samples": [
+            8.242945510597483,
+            7.845786703570923,
+            7.728126568165683,
+            6.713900555623226,
+            8.590319092175077,
+            8.42979832550486,
+            6.778229874951341,
+            10.289824335548884,
+            8.588414000488967,
+            8.477090662484635,
+            10.04552296155411,
+            8.647796022705654,
+            8.69269881599233,
+            9.562520021526295,
+            8.706867628910981
+          ],
+          "stdev": 1.0031042441977818
+        },
+        "quality_check": "pass",
+        "quality_notes": "pass",
+        "repack": true,
+        "responses": [
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+            "id": "factual",
+            "predicted_n": 37,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+            "id": "repetition",
+            "predicted_n": 128,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+            "id": "factual",
+            "predicted_n": 37,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+            "id": "repetition",
+            "predicted_n": 128,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+            "id": "factual",
+            "predicted_n": 37,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+            "id": "repetition",
+            "predicted_n": 128,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+            "id": "factual",
+            "predicted_n": 37,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+            "id": "repetition",
+            "predicted_n": 128,
+            "prompt_n": 15
+          },
+          {
+            "content": " The sky appears blue during the day because the Earth's atmosphere scatters sunlight in all directions and blue light is scattered more than other colors because it travels as shorter, smaller waves.",
+            "id": "factual",
+            "predicted_n": 37,
+            "prompt_n": 14
+          },
+          {
+            "content": " ```python\ndef add(a, b):\n    return a + b\n```",
+            "id": "code",
+            "predicted_n": 17,
+            "prompt_n": 18
+          },
+          {
+            "content": " 1. Accelerating computer performance: NVMe SSDs can significantly improve the speed of a computer by providing faster data transfer rates and lower latency compared to traditional hard drives. This can result in faster boot times, quicker application launches, and faster data access.\n\n2. Gaming: NVMe SSDs can enhance the gaming experience by reducing load times and improving overall performance. Games that require frequent loading of assets or save files can benefit from the faster read and write speeds of an NVMe SSD, resulting in a smoother and more enjoyable gaming experience.\n\n3. Video editing and content creation: NVMe SSDs can provide a significant boost to the",
+            "id": "repetition",
+            "predicted_n": 128,
+            "prompt_n": 15
+          }
+        ],
+        "startup_seconds": 6.156000000000859,
+        "working_set_mb": 7337.828125
+      }
+    ],
+    "tok_s_256k": 3.9172350661457274,
+    "tok_s_65k": 3.9306864869585136
+  }
+}

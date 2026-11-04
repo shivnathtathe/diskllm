@@ -1,0 +1,66 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.009.062 I log_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.009.077 I device_info:
+0.00.009.089 I   - CPU     : 12th Gen Intel(R) Core(TM) i5-12450H (16076 MiB, 3175 MiB free)
+0.00.009.124 I system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.009.127 I srv  llama_server: n_parallel is set to auto, using n_parallel = 4 and kv_unified = true
+0.00.009.179 I srv          init: using 11 threads for HTTP server
+0.00.009.508 I srv         start: binding port with default address family
+0.00.027.380 I srv  llama_server: loading model
+0.00.027.407 I srv    load_model: loading model '<USER_HOME>\.ollama\models\blobs\sha256-63c9be0cc3d5d7b0377161064a74c82b1a5a6ee9ba4a9a3cf034293d6dd09282'
+0.00.027.488 I common_init_result: fitting params to device memory ...
+0.00.027.489 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.01.035.530 I common_params_fit_impl: projected to use 5796 MiB of host memory vs. 16076 MiB of total host memory
+0.02.839.060 W llama_context: n_ctx_seq (65536) < n_ctx_train (128000) -- the full capacity of the model will not be utilized
+0.03.116.213 I common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.03.633.471 I srv    load_model: initializing slots, n_slots = 4
+0.03.986.514 W srv    load_model: speculative decoding will use checkpoints
+0.03.986.547 W common_speculative_init: no implementations specified for speculative decoding
+0.03.986.550 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 65536
+0.03.986.552 I slot   load_model: id  1 | task -1 | new slot, n_ctx = 65536
+0.03.986.553 I slot   load_model: id  2 | task -1 | new slot, n_ctx = 65536
+0.03.986.554 I slot   load_model: id  3 | task -1 | new slot, n_ctx = 65536
+0.03.986.667 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+0.03.986.668 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+0.03.986.669 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+0.03.986.670 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 256
+0.03.986.730 I srv          init: idle slots will be saved to prompt cache and cleared upon starting a new task
+0.03.994.034 I init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+0.03.995.979 I srv          init: init: chat template, thinking = 0
+0.03.996.008 I srv  llama_server: model loaded
+0.03.996.013 I srv  llama_server: server is listening on http://0.0.0.0:8081
+0.03.996.027 I srv  update_slots: all slots are idle
+2.41.084.835 I srv  params_from_: Chat format: peg-native
+2.41.085.218 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+2.41.085.220 I srv  get_availabl: updating prompt cache
+2.41.085.241 I srv          load:  - looking for better prompt, base f_keep = -1.000, sim = 0.000
+2.41.085.249 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 65536 tokens, 8589934592 est)
+2.41.085.255 I srv  get_availabl: prompt cache update took 0.03 ms
+2.41.085.407 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+2.41.237.104 I slot create_check: id  3 | task 0 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 0, n_tokens = 1, size = 0.282 MiB)
+2.52.963.910 I slot print_timing: id  3 | task 0 | n_decoded =    100, tg =   9.35 t/s
+2.56.057.161 I slot print_timing: id  3 | task 0 | n_decoded =    133, tg =   9.65 t/s
+2.59.147.346 I slot print_timing: id  3 | task 0 | n_decoded =    163, tg =   9.66 t/s
+3.02.184.156 I slot print_timing: id  3 | task 0 | n_decoded =    192, tg =   9.64 t/s
+3.05.243.139 I slot print_timing: id  3 | task 0 | n_decoded =    224, tg =   9.75 t/s
+3.08.287.371 I slot print_timing: id  3 | task 0 | n_decoded =    255, tg =   9.80 t/s
+3.11.352.312 I slot print_timing: id  3 | task 0 | n_decoded =    286, tg =   9.83 t/s
+3.14.359.858 I slot print_timing: id  3 | task 0 | n_decoded =    317, tg =   9.88 t/s
+3.17.435.787 I slot print_timing: id  3 | task 0 | n_decoded =    348, tg =   9.90 t/s
+3.17.634.727 I slot print_timing: id  3 | task 0 | prompt eval time =    1185.31 ms /    25 tokens (   47.41 ms per token,    21.09 tokens per second)
+3.17.634.744 I slot print_timing: id  3 | task 0 |        eval time =   35363.98 ms /   350 tokens (  101.04 ms per token,     9.90 tokens per second)
+3.17.634.746 I slot print_timing: id  3 | task 0 |       total time =   36549.28 ms /   375 tokens
+3.17.634.747 I slot print_timing: id  3 | task 0 |    graphs reused =        348
+3.17.634.774 I slot      release: id  3 | task 0 | stop processing: n_tokens = 374, truncated = 0
+3.17.634.787 I srv  update_slots: all slots are idle
