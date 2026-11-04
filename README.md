@@ -35,6 +35,18 @@ DiskLLM is an Ollama-style Python CLI and patched llama.cpp backend that keeps t
 | KV cache on SSD | **112 MB** (vs GBs in RAM) |
 | Session file size | **7.33 MB** (persists across restarts) |
 
+### Memory vs. Configured Context
+
+![Reported private process memory for stock llama.cpp and DiskLLM at two configured context capacities, Qwen2.5 7B](figures/memory_vs_context_qwen7b.png)
+
+Historical observations for Qwen2.5 7B. Memory figures report private process memory; mapped pages can additionally occupy RAM. The comparison combines file-backed storage with a bounded 2,048-position KV allocation, and does not demonstrate equivalent full-history attention at the configured context lengths.
+
+### Generation Throughput
+
+![Historical CPU generation throughput across Qwen2.5 and LFM2.5 model configurations](figures/generation_throughput_all_models.png)
+
+Recorded CPU-only generation rates across the model configurations above. These are historical observations across differing workloads, not a matched backend speedup comparison.
+
 ## Quick Start
 
 ```powershell
@@ -92,6 +104,12 @@ Benchmarks were run CPU-only on Windows 11 with an Intel i5-12450H, 16GB RAM, an
 | Qwen2.5 7B, restored session startup | 3.46s to healthy plus restore |
 | Qwen2.5 7B, restored prompt reuse | 34 cached prompt tokens |
 | Qwen2.5 7B, restored generation | 7.13 tok/s |
+
+### Session Persistence
+
+![Qwen2.5 7B initial versus restored session: request latency, generation throughput, and private memory](figures/session_persistence_comparison.png)
+
+One save/restore smoke test with 100 generated tokens per request. The saved session contained 134 tokens (7.33 MB), with 34 prompt tokens reused after restoration. Combined startup and restore took 3.46 seconds, measured separately from request latency; this single pair does not establish a statistically significant speedup.
 
 See [docs/benchmarks.md](docs/benchmarks.md) for the full tables and hardware notes.
 
